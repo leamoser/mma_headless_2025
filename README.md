@@ -93,3 +93,25 @@ const { story } = await useAsyncStoryblok('home', {
   }
 });
 ```
+
+### 7
+```js
+const config = useRuntimeConfig()
+const route = useRoute();
+
+const { slug } = route.params;
+const extendables = ['overviewTestimonials.testimonials'];
+
+const { story } = await useAsyncStoryblok(slug && slug.length > 0 ? slug.join('/') : 'home', {
+    lazy: false,
+    deep: true,
+    api: {
+        version: config.public.storyblok_version,
+        resolve_relations: extendables.toString()
+    },
+    bridge: {
+        resolveRelations: extendables,
+        forceReload: true,
+    }
+});
+```
